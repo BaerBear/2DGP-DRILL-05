@@ -23,26 +23,30 @@ boy = load_image('animation_sheet.png')
 TUK = load_image('TUK_GROUND.png')
 
 
-def draw_boy(running, dir):
-    global frame, state
-    global bx, by
+def draw_boy():
+    global bx, by, frame
     if running:
         bx += dirX * speed
         by += dirY * speed
-        if bx > TUK_Width: bx = TUK_Width
-        if by > TUK_Height: by = TUK_Height
+        bx = max(30, min(bx, TUK_Width))
+        by = max(90, min(by, TUK_Height))
     sx, sy, sw, sh = action[state]
     boy.clip_draw(frame * sx, sy, sw, sh, bx, by, 150, 150)
-    pass
 
 def handle_events():
-    global running
-    pass
+    global running, state, dirX, dirY
+
+    for event in get_events():
+        if (event.type == SDL_QUIT
+                or (event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE)):
+            close_canvas()
+            exit()
+
 
 while True:
     clear_canvas()
     TUK.draw(TUK_Width // 2, TUK_Height // 2)
-    draw_boy(running, dir)
+    draw_boy()
     update_canvas()
     handle_events()
     frame = (frame + 1) % 8
