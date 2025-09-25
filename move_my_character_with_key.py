@@ -1,27 +1,22 @@
 from pico2d import *
 
 frame = 0
-action = {'L_RUN' : (100, 0, 100, 100),
-          'R_RUN' : (100, 100, 100, 100),
-          'L_STAND' :  (100, 200, 100, 100),
-          'R_STAND' : (100, 300, 100, 100)
-          }
+action = {'L_RUN': (100, 0, 100, 100),
+          'R_RUN': (100, 100, 100, 100),
+          'L_STAND': (100, 200, 100, 100),
+          'R_STAND': (100, 300, 100, 100)}
 
 running = False
 state = 'R_STAND'
-dirX = 0
-dirY = 0
-bx = 100
-by = 100
+dirX, dirY = 0, 0
+bx, by= 100, 100
 speed = 30
 
-TUK_Width = 1280
-TUK_Height = 1024
+TUK_Width, TUK_Height = 1280, 1024
 
 open_canvas(TUK_Width, TUK_Height)
 boy = load_image('animation_sheet.png')
 TUK = load_image('TUK_GROUND.png')
-
 
 def draw_boy():
     global bx, by, frame
