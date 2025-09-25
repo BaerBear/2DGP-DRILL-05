@@ -1,14 +1,14 @@
 from pico2d import *
 
 frame = 0
-action = {'L_RUN' : (frame * 0, 0, 100, 100),
-          'R_RUN' : (frame * 0, 100, 100, 100),
-          'L_STAND' :  (frame * 0, 200, 100, 100),
-          'R_STAND' : (frame * 0, 300, 100, 100)
+action = {'L_RUN' : (100, 0, 100, 100),
+          'R_RUN' : (100, 100, 100, 100),
+          'L_STAND' :  (100, 200, 100, 100),
+          'R_STAND' : (100, 300, 100, 100)
           }
 
 running = False
-dir = 0
+dir = 1
 
 TUK_Width = 1280
 TUK_Height = 1024
@@ -19,6 +19,19 @@ TUK = load_image('TUK_GROUND.png')
 
 
 def draw_boy(running, dir):
+    global frame
+    if running:
+        if dir == 1:
+            state = 'R_RUN'
+        else:
+            state = 'L_RUN'
+    else:
+        if dir == 1:
+            state = 'R_STAND'
+        else:
+            state = 'L_STAND'
+    sx, sy, sw, sh = action[state]
+    boy.clip_draw(frame * sx, sy, sw, sh, 100, 100, 150, 150)
     pass
 
 def handle_events():
