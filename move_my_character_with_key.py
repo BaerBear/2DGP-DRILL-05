@@ -9,11 +9,11 @@ action = {'L_RUN' : (100, 0, 100, 100),
 
 running = False
 state = 'R_STAND'
-dirX = 1
-dirY = 1
+dirX = 0
+dirY = 0
 bx = 100
 by = 100
-speed = 5
+speed = 30
 
 TUK_Width = 1280
 TUK_Height = 1024
@@ -28,19 +28,30 @@ def draw_boy():
     if running:
         bx += dirX * speed
         by += dirY * speed
-        bx = max(30, min(bx, TUK_Width))
-        by = max(90, min(by, TUK_Height))
+        bx = max(30, min(bx, TUK_Width - 30))
+        by = max(70, min(by, TUK_Height - 70))
     sx, sy, sw, sh = action[state]
     boy.clip_draw(frame * sx, sy, sw, sh, bx, by, 150, 150)
 
 def handle_events():
     global running, state, dirX, dirY
-
     for event in get_events():
         if (event.type == SDL_QUIT
                 or (event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE)):
             close_canvas()
             exit()
+        elif event.type == SDL_KEYDOWN:
+            running = True
+            if event.key == SDLK_LEFT:
+                dirX, state = -1, 'L_RUN'
+            elif event.key == SDLK_RIGHT:
+                dirX, state = 1, 'R_RUN'
+            elif event.key == SDLK_UP:
+                dirY = 1
+                state = 'L_RUN' if 'L_' in state else 'R_RUN'
+            elif event.key == SDLK_DOWN:
+                dirY = -1
+                state = 'L_RUN' if 'L_' in state else 'R_RUN'
 
 
 while True:
