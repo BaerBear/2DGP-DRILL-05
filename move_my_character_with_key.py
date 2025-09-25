@@ -21,8 +21,9 @@ TUK = load_image('TUK_GROUND.png')
 while True:
     clear_canvas()
     TUK.draw(TUK_Width // 2, TUK_Height // 2)
-    boy.clip_draw(frame * 100, 0, 100, 100, 100, 100)
+    draw_boy(running, dir)
     update_canvas()
+    handle_events()
     frame = (frame + 1) % 8
     delay(0.1)
 
