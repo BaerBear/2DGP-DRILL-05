@@ -18,6 +18,14 @@ boy = load_image('animation_sheet.png')
 TUK = load_image('TUK_GROUND.png')
 
 
+def draw_boy(running, dir):
+    pass
+
+def handle_events():
+    global running
+    global dir
+    pass
+
 while True:
     clear_canvas()
     TUK.draw(TUK_Width // 2, TUK_Height // 2)
