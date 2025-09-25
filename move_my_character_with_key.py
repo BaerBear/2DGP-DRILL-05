@@ -52,7 +52,15 @@ def handle_events():
             elif event.key == SDLK_DOWN:
                 dirY = -1
                 state = 'L_RUN' if 'L_' in state else 'R_RUN'
-
+        elif event.type == SDL_KEYUP:
+            if event.key in [SDLK_LEFT, SDLK_RIGHT]:
+                dirX, running = 0, dirY != 0
+                if not running:
+                    state = 'L_STAND' if event.key == SDLK_LEFT else 'R_STAND'
+            elif event.key in [SDLK_UP, SDLK_DOWN]:
+                dirY, running = 0, dirX != 0
+                if not running:
+                    state = 'L_STAND' if 'L_' in state else 'R_STAND'
 
 while True:
     clear_canvas()
