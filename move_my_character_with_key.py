@@ -7,6 +7,9 @@ action = {'L_RUN' : (frame * 0, 0, 100, 100),
           'R_STAND' : (frame * 0, 300, 100, 100)
           }
 
+running = False
+dir = 0
+
 TUK_Width = 1280
 TUK_Height = 1024
 
