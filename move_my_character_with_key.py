@@ -9,6 +9,8 @@ action = {'L_RUN' : (100, 0, 100, 100),
 
 running = False
 dir = 1
+bx = 100
+by = 100
 
 TUK_Width = 1280
 TUK_Height = 1024
@@ -20,6 +22,7 @@ TUK = load_image('TUK_GROUND.png')
 
 def draw_boy(running, dir):
     global frame
+    global bx, by
     if running:
         if dir == 1:
             state = 'R_RUN'
@@ -31,7 +34,7 @@ def draw_boy(running, dir):
         else:
             state = 'L_STAND'
     sx, sy, sw, sh = action[state]
-    boy.clip_draw(frame * sx, sy, sw, sh, 100, 100, 150, 150)
+    boy.clip_draw(frame * sx, sy, sw, sh, bx, by, 150, 150)
     pass
 
 def handle_events():
